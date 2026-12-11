@@ -1,0 +1,125 @@
+---
+import '@fontsource/caveat/600.css';
+import '@fontsource/caveat/700.css';
+import type { NewsItem } from '../lib/news-types';
+
+interface Props {
+  item: NewsItem;
+  index: number;
+}
+
+const { item, index } = Astro.props;
+const { Content } = item;
+const tilts = ['-1.5deg', '1.2deg', '-0.6deg'];
+const tilt = tilts[index % tilts.length];
+---
+
+<article class="note" style={`--tilt: ${tilt};`}>
+  <span class="note__tag">{item.tag}</span>
+  <h3 class="note__title">{item.title}</h3>
+  <div class="note__body"><Content /></div>
+  {item.link && (
+    <a
+      class="note__cta"
+      href={item.link.href}
+      target={item.link.external ? '_blank' : undefined}
+      rel={item.link.external ? 'noopener' : undefined}
+    >{item.link.label} <span aria-hidden="true">→</span></a>
+  )}
+</article>
+
+<style>
+  .note {
+    --font-hand: 'Caveat', 'Comic Sans MS', cursive;
+    --kraft-ink: #2b2116;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    box-sizing: border-box;
+    padding: 1.6rem 1.4rem 1.3rem;
+    background: #c9a878 linear-gradient(135deg, #d4b688, #bf9c6a);
+    color: var(--kraft-ink);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+    transform: rotate(var(--tilt, 0deg));
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .note:hover,
+  .note:focus-within {
+    transform: rotate(0deg) translateY(-4px);
+    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.22);
+  }
+  .note::before {
+    content: '';
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    width: 80px;
+    height: 22px;
+    margin-left: -40px;
+    background: rgba(255, 255, 255, 0.55);
+    transform: rotate(-3deg);
+    pointer-events: none;
+  }
+  .note__tag {
+    align-self: flex-start;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.5);
+    color: var(--kraft-ink);
+  }
+  .note__title {
+    font-family: var(--font-hand);
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 1;
+    letter-spacing: 0;
+    color: var(--kraft-ink);
+    margin: 0.55rem 0 0.5rem;
+  }
+  .note__body {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--kraft-ink);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 7;
+    line-clamp: 7;
+    overflow: hidden;
+  }
+  .note__body :global(p) { margin: 0 0 0.6em; }
+  .note__body :global(p:last-child) { margin-bottom: 0; }
+  .note__body :global(a) { color: var(--kraft-ink); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+  .note__body :global(a:hover) { color: #7a2b12; }
+  .note__body :global(strong) { font-weight: 700; }
+  .note__body :global(em) { font-style: italic; }
+  .note__body :global(ul),
+  .note__body :global(ol) { margin: 0 0 0.6em; padding-left: 1.2em; }
+  .note__cta {
+    margin-top: auto;
+    padding-top: 0.8rem;
+    align-self: flex-start;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--kraft-ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .note__cta:hover { color: #7a2b12; }
+  .note__cta:focus-visible,
+  .note__body :global(a:focus-visible) {
+    outline: 3px solid var(--kraft-ink);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+</style>
