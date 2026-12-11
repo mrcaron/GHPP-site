@@ -1,7 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import AnnouncementCard from '../components/AnnouncementCard.astro';
-import { SITE, SIGNUP_URL, ANNOUNCEMENTS } from '../config';
+import NewsCarousel from '../components/NewsCarousel.astro';
+import { SITE, SIGNUP_URL } from '../config';
+import { getNews } from '../lib/news';
+
+const { items: newsItems, anyVisibleNow } = await getNews();
 ---
 
 <Base>
@@ -26,20 +29,8 @@ import { SITE, SIGNUP_URL, ANNOUNCEMENTS } from '../config';
     </div>
   </section>
 
-  <!-- Announcements -->
-  {ANNOUNCEMENTS.length > 0 && (
-    <section class="section section--paper2" aria-labelledby="ann-h">
-      <div class="container">
-        <p class="eyebrow center">What's happening</p>
-        <h2 id="ann-h" class="center">Announcements</h2>
-        <div class="grid grid--3" style="margin-top: 2rem;">
-          {ANNOUNCEMENTS.map((a) => (
-            <AnnouncementCard tag={a.tag} title={a.title} body={a.body} cta={a.cta} />
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
+  <!-- News -->
+  <NewsCarousel items={newsItems} anyVisibleNow={anyVisibleNow} />
 
   <!-- Why a greenhouse -->
   <section class="section">
