@@ -12,7 +12,7 @@ Cloudflare Pages.
 
 | URL         | Purpose                                                         | Indexed?   |
 | ----------- | --------------------------------------------------------------- | ---------- |
-| `/`         | Home — vision, announcements, sign-up call to action            | ✅ yes     |
+| `/`         | Home — vision, news, sign-up call to action            | ✅ yes     |
 | `/visit`    | Public visit guide — **city-level** map, access, what to expect | ✅ yes     |
 | `/about`    | Who we are + contact form (`#contact`)                          | ✅ yes     |
 | `/<random-slug>` | **Unlisted, unguessable** — exact address, map & directions (link emailed after booking) | 🚫 noindex |
@@ -31,12 +31,39 @@ link can see it.
 
 Almost everything you'll want to change lives in **one file**: [`src/config.ts`](src/config.ts).
 
-- **Announcements** — edit the `ANNOUNCEMENTS` array.
 - **Sign-up link** — `SIGNUP_URL`.
 - **Your exact address / maps** — the `LOCATION.welcome` block (used only on the private welcome page).
 - **Community blurb, movement links** — `COMMUNITY`, `LINKS`.
 
 Longer page copy lives in the matching file under `src/pages/`.
+
+### News
+
+Posts on the home page are markdown files in `src/content/news/`, one per post. Copy this into a new `.md` file:
+
+```md
+---
+title: "Open house this Saturday"   # required — card heading
+tag: "Event"                        # required — small pill label
+date: 2026-12-11                    # required — posted date (newest first)
+starts: 2026-12-12                  # optional — hidden until this date/time
+expires: 2026-12-20                 # optional — hidden from 12:00 am that day
+priority: 0                         # optional — higher shows first (default 0)
+link:                               # optional — button on the card
+  label: "Learn more"
+  href: "/visit"
+  external: false                   # optional — defaults to true for http(s) links
+draft: false                        # optional — true = never shown
+---
+
+Two or three short sentences. It has to fit on a square card.
+```
+
+- Dates are **Central Time**. A date alone means 12:00 am that day; for a time use `"2026-12-20T18:30"` — **put any date WITH a time in quotes**.
+- `expires` hides the post from 12:00 am on that day, and this also happens in the visitor's browser, so no redeploy is needed.
+- The News section disappears entirely when nothing is active.
+- Keep the body to ~2-3 sentences so it fits the square card.
+- To take a post down, delete the file or set `draft: true`.
 
 ---
 
