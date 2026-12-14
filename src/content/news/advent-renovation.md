@@ -1,7 +1,7 @@
 ---
 title: "Advent is upon us!"
 tag: "Advent"
-date: 2026-12-11
+date: 2026-12-14
 # Hidden from Epiphany (Jan 6) — the day after Christmastide ends.
 expires: 2027-01-06
 link:
@@ -10,4 +10,4 @@ link:
   external: true
 ---
 
-The room is being renovated, and until it's ready the experience is quite plain. Feel free to book a slot — but please don't write anything on the walls (yet!).
+Special stations are set up in the prayer room to help you contemplate the arrival of Jesus and His kingdom, bringing hope, peace, joy and love. Come take a pause of quiet with the God who loves you.
